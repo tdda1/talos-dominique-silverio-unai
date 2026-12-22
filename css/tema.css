@@ -1,76 +1,111 @@
 /* @tema
-   nome: nanquim
+   nome: salvia
    composicao: anel
    fontes: cliente
-   fonte-titulo: Newsreader
-   fonte-texto: Figtree
+   fonte-titulo: Bodoni Moda
+   fonte-texto: Urbanist
    fonte-origem: google
-   fonte-titulo-eixos: ital,wght@0,400;0,500;1,400;1,500
+   fonte-titulo-eixos: ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500
    fonte-texto-eixos: wght@400;500;600
    seta: simples
    cursor: anel
-   cor: #1B1818
-   fundo: profundo
+   cor: #1F221D
+   fundo: liso
    secoes: abertas
-   distribuicao: esquerda
+   distribuicao: alternada
 */
-/* Tema NANQUIM (v2, 21/12): a identidade dela, tirada das fotos (ela não publica artes): o preto quente do blazer
-   (#1B1818), o cinza quente (#B7A9A7) e o off-white (#D5CDCB) da parede do escritório, o caramelo da mesa (#A87964) e
-   o ouro rosado das joias (colar e anéis: #CEA999 na luz, #9B6E5B na sombra). Sóbria, de advogada: preto e off-white,
-   e o ouro só no detalhe e no destaque.
-   - Títulos em Newsreader (serifa de leitura, de jornal e de texto jurídico, com itálico de verdade); texto em
-     Figtree (sem serifa neutra). Nenhuma outra página usou o par.
-   - Fundo com profundidade (luz caramelo, grade fina e partículas douradas) e distribuição à ESQUERDA, como uma
-     página de documento; seções abertas, sem caixa em volta de texto. Cantos 12/22/10. */
+/* Tema SÁLVIA (v3.1, 21/12): a identidade DELA, tirada da submarca que ela usa nas miniaturas do Linktree
+   ("Dominique-submarca.jpeg", 4440×4440): o monograma DS em creme (#F0E7E2) sobre verde-sálvia (#9FA394), com o
+   arco em carvão (#333330) e o texto em volta "DOMINIQUE SILVÉRIO | ADVOCACIA | OAB/MG 211.493".
+   - O monograma e o anel de texto foram vetorizados da própria arte (assets/ds.svg e assets/ds-anel.svg) e entram:
+     no anel da abertura (o selo dela no lugar do aro liso), na vinheta (o DS sobre o nome), sobre cada título, no
+     anel do "Fale comigo", no rodapé, no favicon e no og.
+   - Títulos em Bodoni Moda (o contraste alto e as hastes finas do DS dela); texto em Urbanist (geométrica como as versais
+     espaçadas do anel de texto da submarca; a sem serifa da arte é proibida pelo padrão da casa). Nenhuma outra página usou o par.
+   - Versão escura: o carvão do arco, puxado para o verde; versão clara: o creme do DS sobre um sálvia bem claro.
+     O sálvia pleno fica no destaque, nos fios e no selo. Fundo liso com o selo dela em marca-d'água; distribuição
+     alternada; seções abertas. Cantos 4/14/4 (as hastes retas do D). */
 :root{
-  --marca:#6E4A3A;        /* o caramelo da mesa (#A87964), fechado para levar letra clara */
-  --marca-2:#4A3128;
-  --noite:#1B1818;        /* o preto quente do blazer */
-  --noite-2:#221F1F;
-  --sup:#2C2827;
-  --dia:#EFEBEA;          /* o off-white da parede (#D5CDCB, #DBD4D2), aberto */
-  --dia-2:#E5DFDD;
-  --tinta-e:#F4F0EF;
-  --apoio-e:#C4B8B6;      /* o cinza quente (#B7A9A7), aberto para ler no preto */
-  --apoio-c:#5B5150;
-  --tinta-c:#1B1818;
-  --ouro:#D4AF95;         /* o ouro rosado das joias (#CEA999), aceso no preto */
-  --ouro-c:#7A5340;       /* o mesmo ouro na sombra (#9B6E5B), fechado para o fundo claro */
-  --serifa:'Newsreader',Georgia,'Times New Roman',serif;
-  --sans:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --canto:12px;
-  --canto-g:22px;
-  --canto-p:10px;
+  --marca:#5C6452;        /* o sálvia (#9FA394) fechado para levar letra creme */
+  --marca-2:#444B3D;
+  --noite:#1F221D;        /* o carvão do arco (#333330), puxado para o verde e fechado */
+  --noite-2:#252922;
+  --sup:#2D322A;
+  --dia:#ECEDE5;          /* o creme do DS (#F0E7E2) sobre o sálvia, bem claro */
+  --dia-2:#E0E3D7;
+  --tinta-e:#F0E7E2;      /* o creme do monograma */
+  --apoio-e:#C3C8B7;      /* o sálvia aberto para ler no carvão */
+  --apoio-c:#4C5346;
+  --tinta-c:#22261F;
+  --ouro:#B4BAA5;         /* o sálvia (#9FA394), aceso no escuro */
+  --ouro-c:#56604B;       /* o mesmo sálvia fechado para o fundo claro */
+  --serifa:'Bodoni Moda',Didot,'Bodoni 72',Georgia,serif;
+  --sans:'Urbanist',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --canto:4px;
+  --canto-g:14px;
+  --canto-p:4px;
   --sombra-cartao:none;
   --sel-f:var(--ouro);--sel-t:var(--noite);
   --pular-f:var(--tinta-e);--pular-t:var(--noite);
-  --previa-f:rgba(27,24,24,.86);--previa-borda:var(--ouro);--previa-t:var(--tinta-e);
-  --halo-1:236,226,223;--halo-2:212,175,149;
-  --capa-f:#100E0E;--ct-f:var(--marca-2);--ct-t:#FBF6F4;--ct-a:#EADBD5;--mini-f:var(--sup);
+  --previa-f:rgba(31,34,29,.86);--previa-borda:var(--ouro);--previa-t:var(--tinta-e);
+  --halo-1:240,231,226;--halo-2:159,163,148;
+  --capa-f:#151713;--ct-f:var(--marca-2);--ct-t:#F7F2EE;--ct-a:#E4E6DA;--mini-f:var(--sup);
   --idx-f:var(--sup);--idx-t:var(--tinta-e);--idx-t-on:var(--noite);--idx-brilho:var(--ouro);
   --faixa-f:var(--sup);--faixa-t:var(--tinta-e);--faixa-a:var(--ouro);
-  --pn-a:var(--marca);--pn-b:var(--marca-2);--pn-tinta:#FBF6F4;--pn-apoio:#EADBD5;--pn-realce:#F3D9C6;
-  --pn-bt-f:#FBF6F4;--pn-bt-t:#4A3128;--pn-bt-h:#FFFFFF;--pn-brilho:#E8C8B0;--pn-aro:rgba(251,246,244,.9);
-  --tela-f:var(--noite);--veu-dlg:rgba(27,24,24,.72)
+  --pn-a:var(--marca);--pn-b:var(--marca-2);--pn-tinta:#F7F2EE;--pn-apoio:#E4E6DA;--pn-realce:#F0E7E2;
+  --pn-bt-f:#F7F2EE;--pn-bt-t:#444B3D;--pn-bt-h:#FFFFFF;--pn-brilho:#DCE0D0;--pn-aro:rgba(247,242,238,.9);
+  --tela-f:var(--noite);--veu-dlg:rgba(31,34,29,.72);
+  --ds:url("../assets/ds.svg");--ds-anel:url("../assets/ds-anel.svg");--ds-anel-p:url("../assets/ds-anel-pagina.svg")
 }
-html[data-modo="escuro"]{--base:var(--noite);--alt:var(--noite-2);--painel-c:var(--sup);--tinta:var(--tinta-e);--apoio:var(--apoio-e);--realce:#DDB89E;
-  --macio:rgba(244,240,239,.06);--macio-2:rgba(244,240,239,.12);--guia:rgba(196,184,182,.1);--cartao:var(--sup);
-  --bt-f:var(--tinta-e);--bt-t:var(--noite);--bt-h:#FFFFFF;--luz:rgba(212,175,149,.08);--folha:var(--sup);--brilho:var(--ouro);--erro:#F0A3A3;--aro:rgba(244,240,239,.9);--aro-luz:244,240,239;--veu:27,24,24;--veu-a:.6;
-  --luz-frente:var(--luz);--dlg-f:var(--sup);--anel-campo:rgba(196,184,182,.6);--erro-p:#F0A3A3;
-  --fundo-luz-a:rgba(168,121,100,.24);--fundo-luz-b:rgba(212,175,149,.1);--fundo-alto:#262121;--fundo-baixo:#121010;--fundo-grade:rgba(196,184,182,.045);
-  --part-a:rgba(212,175,149,.5);--part-b:rgba(183,169,167,.35);--alt-vela:rgba(34,31,31,.5);--linha-sec:rgba(196,184,182,.16)}
-html[data-modo="claro"]{--base:var(--dia);--alt:var(--dia-2);--painel-c:#FFFFFF;--tinta:var(--tinta-c);--apoio:var(--apoio-c);--realce:#7E4F3B;
-  --macio:rgba(27,24,24,.05);--macio-2:rgba(27,24,24,.1);--guia:rgba(27,24,24,.1);--cartao:#FFFFFF;
-  --sombra-cartao:0 1px 2px rgba(27,24,24,.06),0 6px 14px -6px rgba(27,24,24,.12),0 18px 36px -18px rgba(74,49,40,.2);
-  --bt-f:var(--tinta-c);--bt-t:#F7F3F2;--bt-h:#3A2F2C;--luz:rgba(122,83,64,.07);--folha:#FFFFFF;--brilho:var(--ouro-c);--erro:#8A2433;--aro:var(--tinta-c);--aro-luz:27,24,24;--veu:239,235,234;--veu-a:.62;
-  --luz-frente:rgba(255,255,255,.95);--dlg-f:#FFFFFF;--anel-campo:rgba(27,24,24,.5);--erro-p:#8A2433;
-  --fundo-luz-a:rgba(168,121,100,.12);--fundo-luz-b:rgba(183,169,167,.22);--fundo-alto:#E7E1DF;--fundo-baixo:#F4F1F0;--fundo-grade:rgba(74,49,40,.05);
-  --part-a:rgba(122,83,64,.38);--part-b:rgba(168,121,100,.26);--alt-vela:rgba(229,223,221,.55);--linha-sec:rgba(27,24,24,.14)}
+html[data-modo="escuro"]{--base:var(--noite);--alt:var(--noite-2);--painel-c:var(--sup);--tinta:var(--tinta-e);--apoio:var(--apoio-e);--realce:#CBD0BE;
+  --macio:rgba(240,231,226,.06);--macio-2:rgba(240,231,226,.12);--guia:rgba(195,200,183,.1);--cartao:var(--sup);
+  --bt-f:var(--tinta-e);--bt-t:var(--noite);--bt-h:#FFFFFF;--luz:rgba(159,163,148,.09);--folha:var(--sup);--brilho:var(--ouro);--erro:#F0A3A3;--aro:rgba(240,231,226,.9);--aro-luz:240,231,226;--veu:31,34,29;--veu-a:.6;
+  --luz-frente:var(--luz);--dlg-f:var(--sup);--anel-campo:rgba(195,200,183,.6);--erro-p:#F0A3A3;
+  --fundo-luz-a:rgba(159,163,148,.2);--fundo-luz-b:rgba(240,231,226,.06);--fundo-alto:#272B24;--fundo-baixo:#181A16;--fundo-grade:rgba(195,200,183,.045);
+  --part-a:rgba(180,186,165,.5);--part-b:rgba(195,200,183,.3);--alt-vela:rgba(37,41,34,.5);--linha-sec:rgba(195,200,183,.16);
+  --marca-dagua:rgba(180,186,165,.075)}
+html[data-modo="claro"]{--base:var(--dia);--alt:var(--dia-2);--painel-c:#FAF8F4;--tinta:var(--tinta-c);--apoio:var(--apoio-c);--realce:#4F5944;
+  --macio:rgba(34,38,31,.05);--macio-2:rgba(34,38,31,.1);--guia:rgba(34,38,31,.1);--cartao:#FAF8F4;
+  --sombra-cartao:0 1px 2px rgba(34,38,31,.06),0 6px 14px -6px rgba(34,38,31,.12),0 18px 36px -18px rgba(68,75,61,.2);
+  --bt-f:#2A2F26;--bt-t:#F0E7E2;--bt-h:#3A4135;--luz:rgba(92,100,82,.07);--folha:#FAF8F4;--brilho:var(--ouro-c);--erro:#8A2433;--aro:#2A2F26;--aro-luz:34,38,31;--veu:236,237,229;--veu-a:.74;
+  --luz-frente:rgba(255,255,255,.95);--dlg-f:#FAF8F4;--anel-campo:rgba(34,38,31,.5);--erro-p:#8A2433;
+  --fundo-luz-a:rgba(159,163,148,.16);--fundo-luz-b:rgba(240,231,226,.5);--fundo-alto:#E4E6DC;--fundo-baixo:#F2F2EC;--fundo-grade:rgba(68,75,61,.05);
+  --part-a:rgba(86,96,75,.36);--part-b:rgba(159,163,148,.3);--alt-vela:rgba(224,227,215,.55);--linha-sec:rgba(34,38,31,.14);
+  --marca-dagua:rgba(92,100,82,.07)}
 /* desta página: "Dominique" tem 9 letras; o nome grande encolhe para caber na coluna sem encostar no índice
    (conferido no WebKit em 390 e 1292) */
-:root{--nome:clamp(52px,18vw,min(12vh,96px))}
-/* desta página (v2.2, 21/12): a versão CLARA usa um recorte próprio do retrato. Preto sobre preto, o lado direito dela
-   (cabelo e blazer sobre a cadeira de couro) não tem borda confiável na foto: na clara, esse lado é um contorno contínuo
-   que se dissolve em curva; a escura (aprovada) segue com o recorte original. Só vale enquanto o retrato for o padrão
-   (se o painel trocar a foto, a troca vale nas duas versões) */
-html[data-modo="claro"] .ab-fig[src="assets/retrato.webp"]{content:url("../assets/retrato-claro.webp")}
+:root{--nome:clamp(50px,17vw,min(11.5vh,92px))}
+
+/* ===== a identidade dela (v3.1) ===== */
+/* fundo: o selo dela (o anel de texto e o arco) em marca-d'água, grande e quase apagado, preso à tela no alto à
+   direita; o body fica transparente para o selo aparecer entre o html e o conteúdo */
+body{background:transparent}
+body::before{content:"";position:fixed;z-index:-1;pointer-events:none;top:-14vmax;right:-22vmax;width:78vmax;aspect-ratio:1;
+  background:var(--marca-dagua);-webkit-mask:var(--ds-anel) center/contain no-repeat;mask:var(--ds-anel) center/contain no-repeat}
+/* abertura: o aro liso do anel vira o selo dela (o arco e o texto "DOMINIQUE SILVÉRIO | ADVOCACIA | OAB/MG 211.493"),
+   na mesma cor do aro; a respiração e o surgimento do anel continuam os do molde */
+.anel::after{border:0;background:var(--aro);-webkit-mask:var(--ds-anel-p) center/contain no-repeat;mask:var(--ds-anel-p) center/contain no-repeat}
+/* vinheta: o DS dela sobe com o nome */
+.vin-txt::before{content:"";display:block;width:clamp(44px,6.5vw,64px);aspect-ratio:1097/1528;margin-bottom:10px;background:var(--brilho);
+  -webkit-mask:var(--ds) center/contain no-repeat;mask:var(--ds) center/contain no-repeat;opacity:0;animation:ds-surge .6s var(--ease) .1s forwards}
+@keyframes ds-surge{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* separadores: o DS pequeno sobre cada título de seção (à direita nas seções da direita) */
+.tit::before{content:"";display:block;width:22px;aspect-ratio:1097/1528;margin:0 0 18px;background:var(--brilho);
+  -webkit-mask:var(--ds) center/contain no-repeat;mask:var(--ds) center/contain no-repeat}
+.lado-d>.tit::before{margin-left:auto}
+html[data-dist="centrada"] .tit::before{margin-left:auto;margin-right:auto}
+/* "Fale comigo": o anel decorativo também é o selo, com a dissolução lateral do molde */
+.cf-anel{border:0;background:var(--aro);opacity:.5;
+  -webkit-mask-image:var(--ds-anel),linear-gradient(90deg,transparent 4%,#000 58%);-webkit-mask-size:contain,100% 100%;-webkit-mask-repeat:no-repeat;-webkit-mask-position:center;-webkit-mask-composite:source-in;
+  mask-image:var(--ds-anel),linear-gradient(90deg,transparent 4%,#000 58%);mask-size:contain,100% 100%;mask-repeat:no-repeat;mask-position:center;mask-composite:intersect}
+.cf.lado-d .cf-anel{-webkit-mask-image:var(--ds-anel),linear-gradient(270deg,transparent 4%,#000 58%);mask-image:var(--ds-anel),linear-gradient(270deg,transparent 4%,#000 58%)}
+/* rodapé: o DS fecha a página */
+.rod-linha::before{content:"";display:block;width:30px;aspect-ratio:1097/1528;margin-bottom:6px;background:var(--brilho);
+  -webkit-mask:var(--ds) center/contain no-repeat;mask:var(--ds) center/contain no-repeat}
+@media (prefers-reduced-motion:reduce){.vin-txt::before{animation:none;opacity:1}}
+/* o selo no anel da abertura: o texto inteiro da arte ocupa 240° do círculo (das 9h30 às 4h30) e o fim, "OAB/MG
+   211.493", caía atrás da cadeira. No anel da abertura vai o texto até "ADVOCACIA" (das 9h30 às 2h, livre da figura;
+   assets/ds-anel-pagina.svg); o OAB segue no texto da página, no og e no selo inteiro do fundo. A dissolução de baixo
+   do anel desce um pouco e o selo fica em 92% do aro para caber inteiro na tela de 390 */
+.anel{-webkit-mask-image:linear-gradient(0deg,transparent 4%,rgba(0,0,0,.4) 12%,#000 26%);mask-image:linear-gradient(0deg,transparent 4%,rgba(0,0,0,.4) 12%,#000 26%)}
+.anel::after{-webkit-mask-size:92%;mask-size:92%}
