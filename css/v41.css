@@ -1,0 +1,69 @@
+/* v4.1 (23/12): as correções sobre o conceito v4.0.
+   1) vãos entre as partes fechados para perto de 116 px;
+   2) nas redes, a seta fina no lugar do círculo do molde;
+   3) a barra de seções na largura da coluna, com os 4 rótulos inteiros e um fio de latão sob a parte atual;
+   4) o anel fino aparece nos 2 temas e o arco do nome é texto corrido, sem buraco entre as letras;
+   5) o fecho sem as ripas (a madeira fica na abertura e no Escritório);
+   6) o monograma DS uma vez só (no rodapé, ou na abertura quando a marca do escritório sai) e uma montagem de
+      título por seção;
+   7) o nome e o "Como chegar" uma vez cada; rodapé enxuto. */
+
+/* ---------- 4. o anel: círculo fino e o nome em arco, em creme sobre a madeira nos 2 temas ---------- */
+:root{--anel-cor:#F0E7E2}
+.anel::before,.anel::after{display:none}
+.anel-arco{position:absolute;inset:0;display:block;width:100%;height:100%;overflow:visible}
+.anel-aro{fill:none;stroke:var(--anel-cor);stroke-width:1.5px;vector-effect:non-scaling-stroke}
+/* o .anel é um <i>: sem o font-style, o arco herdava o itálico do navegador */
+.anel-letras{fill:var(--anel-cor);font-family:var(--sans);font-style:normal;font-weight:500;font-size:7px;letter-spacing:.1em}
+.anel-curto{display:none}
+@media (max-height:540px){.anel-longo{display:none}.anel-curto{display:inline;font-size:10px}}
+
+/* ---------- 6. o monograma DS: uma vez na página ---------- */
+.tit::before,#redes>h2::before{display:none}
+.ds{display:block;aspect-ratio:1097/1528;background:var(--latao);-webkit-mask:var(--ds) center/contain no-repeat;mask:var(--ds) center/contain no-repeat}
+.ab-marca-ds .ds{width:34px}
+.pe-ds{width:26px}
+
+/* ---------- 1. vãos: as seções mais juntas (antes 84 px de respiro em cima, mais etiqueta e DS) ---------- */
+.trilho{padding-bottom:0}
+.sec{padding-top:64px;padding-bottom:0}
+#atuacao{padding-top:72px}
+#redes>h2{margin-bottom:22px}
+.areas{margin-top:18px}
+
+/* ---------- 3. barra de seções no celular: na largura da coluna, cantos retos, rótulos inteiros ---------- */
+@media (max-width:899.98px){
+  .idx{width:auto;max-width:none;margin:12px var(--lado) 0;border-radius:2px;border-top:2px solid var(--latao);overflow:visible}
+  .idx-trilho{display:flex;justify-content:space-between;width:auto;padding:0 6px}
+  .idx-pil{display:none}
+  .idx a{flex:1 1 auto;min-width:0;padding:0 6px;border-radius:2px;font:500 14px/1 var(--sans);letter-spacing:.01em;text-transform:none}
+  .idx a span{position:relative;display:block;padding:15px 0 13px}
+  .idx a[aria-current="true"]{color:var(--idx-t)}
+  .idx a[aria-current="true"] span::after{content:"";position:absolute;left:0;right:0;bottom:7px;height:2px;background:var(--latao)}
+}
+/* a barra é escura nos 2 temas: o latão claro lê melhor sobre ela */
+html[data-modo="claro"] .idx{--latao:#D3B680}
+
+/* ---------- 5 e 7. o fecho: sem painel de madeira, um título com o fio de latão, uma frase e só o WhatsApp ---------- */
+/* no celular a barra flutua embaixo e deixa o lugar dela vazio no fim das redes: o fecho sobe para o vão não passar de ~116 px */
+.fecho{padding:36px var(--lado) 56px}
+@media (min-width:900px){.fecho{padding-top:64px}}
+.fecho-tit{position:relative;margin:0;padding-top:24px}
+.fecho-tit::before{content:"";position:absolute;left:0;top:0;width:48px;height:2px;background:var(--latao)}
+.fecho-acoes{margin-top:24px}
+.fecho-bt{flex:1 1 100%}
+
+/* ---------- 7. rodapé enxuto: o DS e a nota ---------- */
+.pe{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:16px;padding:28px var(--lado) calc(24px + env(safe-area-inset-bottom))}
+.pe-nota{margin:0}
+.pe:not(:has(.pe-ds)){grid-template-columns:minmax(0,1fr)}
+
+/* ---------- 2. redes: a seta fina do botão, em latão, no lugar do círculo ---------- */
+.rede-seta{grid-area:s;color:var(--latao)}
+
+/* ---------- v4.1.1 (23/12): celular deitado e o arco do nome ---------- */
+/* deitado (altura até 540 px): a abertura usa a altura de um celular em pé, para o rosto inteiro ficar acima do
+   degradê; o nome entra logo abaixo e a página segue rolando */
+@media (orientation:landscape) and (max-height:540px){:root{--tela:520px}}
+/* arco do nome: 14 px na tela no mínimo; abaixo de 360 px de largura o anel encolhe, então a letra cresce */
+@media (max-width:359.98px){.anel-longo{font-size:7.6px}}

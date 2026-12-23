@@ -57,7 +57,7 @@
   function esc(t) {
     return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
-  // título com a palavra entre asteriscos em itálico, partido em palavras para a revelação por palavra
+  // título partido em palavras para a revelação por palavra (sem itálico: o asterisco que vier do painel é descartado)
   function palavras(titulo) {
     var partes = [], i = 0, aberto = false;
     String(titulo || '').split(/\s+/).filter(Boolean).forEach(function (p) {
@@ -66,7 +66,7 @@
       if (comeca && !fecha) aberto = true;
       if (aberto && fecha && !comeca) aberto = false;
       var limpa = p.replace(/\*/g, '');
-      partes.push('<span class="pal"><span style="--i:' + (i++) + '">' + (ital ? '<em>' + esc(limpa) + '</em>' : esc(limpa)) + '</span></span>');
+      partes.push('<span class="pal"><span style="--i:' + (i++) + '">' + esc(limpa) + '</span></span>');
     });
     return partes.join(' ');
   }
@@ -103,6 +103,7 @@
   }
   var SETA = '<svg class="seta" aria-hidden="true"><use href="#i-seta"/></svg>';
   var VAI = '<i class="vai" aria-hidden="true"></i>';
+  var SETA_REDE = '<svg class="seta rede-seta" aria-hidden="true"><use href="#i-seta"/></svg>';
   function externo(link) { return /^https:/i.test(link) ? ' target="_blank" rel="noopener"' : ''; }
   function img(o, extra) {
     return '<img src="' + esc(o.src) + '"' + (extra && extra.alt != null ? ' alt="' + esc(extra.alt) + '"' : ' alt=""') +
@@ -121,34 +122,48 @@
   }
 
   /* ---------- partes da página ---------- */
+  // o arco do anel: o nome dela em texto corrido sobre um círculo, num anel fino de 1,5 px (o desenho vetorizado da
+  // arte abria um buraco entre as letras); 200 unidades = a caixa do .anel (1,36 × o anel); o aro fica no raio 69, dentro da madeira
+  function arco(D) {
+    var t = String(D.perfil.arco || D.perfil.nome).toUpperCase();
+    return '<svg class="anel-arco" viewBox="0 0 200 200" aria-hidden="true" focusable="false">' +
+      '<circle class="anel-aro" cx="100" cy="100" r="69"/>' +
+      '<path id="anel-curva" d="M100 160a60 60 0 0 1 0-120a60 60 0 0 1 0 120" fill="none"/>' +
+      '<text class="anel-letras anel-longo"><textPath href="#anel-curva" startOffset="50%" text-anchor="middle">' + esc(t) + '</textPath></text>' +
+      // tela baixa (celular deitado): o anel encolhe; vai só o nome, em letra maior, para não passar de 14 px para baixo
+      '<text class="anel-letras anel-curto"><textPath href="#anel-curva" startOffset="50%" text-anchor="middle">' + esc(String(D.perfil.nome).toUpperCase()) + '</textPath></text></svg>';
+  }
+  // a assinatura da abertura: com marcaEscritorio (o padrão), a marca real do escritório na cor do latão; com false,
+  // o monograma DS dela no mesmo lugar (a cidade continua à direita, sem buraco)
+  function comMarca(D) { return D.marcaEscritorio !== false; }
+  function assinatura(D) {
+    var esc_ = D.blocos.filter(function (b) { return b.tipo === 'escritorio'; })[0] || {};
+    var marca = comMarca(D)
+      ? '<span class="ab-marca" role="img" aria-label="' + esc(esc_.marca || esc_.nome || '') + '"><i class="ab-los"></i><i class="ab-pal"></i></span>'
+      : '<span class="ab-marca ab-marca-ds" role="img" aria-label="' + esc(D.perfil.nome) + '"><i class="ds"></i></span>';
+    return '    <div class="ab-ass">\n      ' + marca + '\n' +
+      (D.perfil.local ? '      <span class="ab-cid">' + esc(D.perfil.local) + '</span>\n' : '') + '    </div>\n';
+  }
   function abertura(D) {
-    var nome = String(D.perfil.nome || '').trim().split(/\s+/);
-    // o título (Dra., Dr., Prof.) sai do nome grande e fica numa linha pequena acima dele: "Dra." / "Maria" / "Souza"
-    var pre = /^(Dr|Dra|Prof|Profa)\.?$/i.test(nome[0] || '') && nome.length > 2 ? nome.shift() : '';
-    var l1 = nome.slice(0, 1).join(' '), l2 = nome.slice(1).join(' ');
-    // cada letra sobe sozinha; o espaço fica como texto (uma caixa em linha só com espaço some)
-    var letras = function (t, i0) { return Array.prototype.map.call(t, function (c, i) { return c === ' ' ? ' ' : '<span class="l" style="--i:' + (i0 + i) + '">' + esc(c) + '</span>'; }).join(''); };
-    var h1 = '<h1 class="ab-nome" aria-label="' + esc(D.perfil.nome) + '">' + (pre ? '<span class="ab-pre" aria-hidden="true">' + esc(pre) + '</span>' : '') + '<span class="lin" aria-hidden="true">' + letras(l1, 0) + '</span>' +
-      (l2 ? ' <span class="lin" aria-hidden="true"><em>' + letras(l2, Math.max(0, l1.length - 2)) + '</em></span>' : '') + '</h1>';
-    var r = D.perfil.retrato;
+    var r = D.perfil.retrato, reg = registro(D);
     // composição "anel": a largura da figura sai da proporção do recorte (o molde é .6273; outra proporção vai no estilo)
     var prop = (+r.largura && +r.altura) ? r.largura / r.altura : .6273;
     var estilo = Math.abs(prop - .6273) > .002 ? ' style="--fig-r:' + prop.toFixed(4) + '"' : '';
     return '<header class="ab" id="topo"' + estilo + '>\n' +
       '  <div class="ab-cena">\n' +
       '    <div class="conj">\n' +
-      '      <div class="anel-mov" id="anel" aria-hidden="true"><i class="anel"></i></div>\n' +
+      '      <div class="anel-mov" id="anel" aria-hidden="true"><i class="anel">' + arco(D) + '</i></div>\n' +
       '      <div class="disco"><div class="ab-par" id="par"><div class="ab-masc">\n' +
       '        <img class="ab-fig" src="' + esc(r.src) + '" alt="' + esc(r.alt) + '" width="' + (+r.largura || 0) + '" height="' + (+r.altura || 0) + '" decoding="async" fetchpriority="high">\n' +
       '      </div></div></div>\n' +
       '    </div>\n' +
       '  </div>\n' +
       '  <div class="ab-txt">\n' +
-      '    ' + h1 + '\n' +
+      '    <h1 class="ab-nome">' + esc(D.perfil.nome) + '</h1>\n' +
+      '    <p class="ab-oab">' + esc(D.perfil.profissao) + (reg ? ' · ' + esc(reg) : '') + '</p>\n' +
       '    <p class="ab-linha">' + esc(D.perfil.linha) + '</p>\n' +
-      (D.perfil.local ? '    <p class="ab-local">' + esc(D.perfil.local) + '</p>\n' : '') +
       (D.principal.visivel !== false ? '    <a class="bt ab-bt" href="' + esc(zap(D.principal)) + '" target="_blank" rel="noopener">' + esc(D.principal.texto) + ' ' + SETA + '</a>\n' : '') +
-      '    <a class="ver" href="#links">Ver os links <i aria-hidden="true"></i></a>\n' +
+      assinatura(D) +
       '  </div>\n' +
       '</header>';
   }
@@ -160,10 +175,9 @@
 
   var BLOCO = {
     frentes: function (b) {
-      return cabeca(b) + '  <ol class="frentes">\n' + (b.itens || []).map(function (t, i) {
-        return '    <li class="frente rv" style="--i:' + i + '"><span class="frente-n" aria-hidden="true">' + (i < 9 ? '0' : '') + (i + 1) +
-          '</span><span class="frente-t">' + quebra(t) + '</span></li>';
-      }).join('\n') + '\n  </ol>\n';
+      return cabeca(b) + '  <ul class="areas">\n' + (b.itens || []).map(function (t, i) {
+        return '    <li class="area rv" style="--i:' + i + '">' + quebra(t) + '</li>';
+      }).join('\n') + '\n  </ul>\n';
     },
     cursos: function (b) {
       var it = b.itens || [], s = cabeca(b);
@@ -281,7 +295,7 @@
           (conta ? '        <span class="rede-dado"><b data-conta>' + esc(conta) + '</b>seguidores</span>\n' : '') +
           '        <span class="rede-v">' + esc(r.endereco) + '</span>\n' +
           '        <span class="rede-n">' + esc(r.rede) + '</span>\n' +
-          '        ' + VAI + '\n' +
+          '        ' + SETA_REDE + '\n' +
           '      </a>\n' +
           '    </li>';
       }).join('\n') + '\n  </ul>\n';
@@ -308,12 +322,16 @@
     return '<div class="trilho">\n\n' + s + '\n\n' + idx + '\n\n</div>';
   }
 
+  // o fecho: o título dela, uma frase e só o WhatsApp (o "Como chegar" fica no Escritório; as ripas ficam na abertura
+  // e no Escritório)
   function chamada(D) {
     if (D.chamada.visivel === false) return '';
-    return '<section class="cf lado-d" id="falar" aria-labelledby="t-falar">\n' +
-      '  <i class="cf-anel" aria-hidden="true"></i>\n' +
-      '  <h2 class="rv tit cf-tit" id="t-falar">' + palavras(D.chamada.titulo) + '</h2>\n' +
-      '  <a class="bt cf-bt rv" href="' + esc(zap(D.principal)) + '" target="_blank" rel="noopener">' + esc(D.chamada.botao) + ' ' + SETA + '</a>\n' +
+    return '<section class="fecho" id="falar" aria-labelledby="t-falar">\n' +
+      '  <h2 class="fecho-tit rv" id="t-falar">' + esc(String(D.chamada.titulo || '').replace(/\*/g, '')) + '</h2>\n' +
+      (D.chamada.texto ? '  <p class="fecho-txt rv">' + esc(D.chamada.texto) + '</p>\n' : '') +
+      '  <div class="fecho-acoes rv">\n' +
+      '    <a class="bt fecho-bt" href="' + esc(zap({ numero: D.principal.numero, mensagem: D.chamada.mensagem || D.principal.mensagem })) + '" target="_blank" rel="noopener">' + esc(D.chamada.botao) + ' ' + SETA + '</a>\n' +
+      '  </div>\n' +
       '</section>';
   }
 
@@ -323,19 +341,13 @@
   function junto(t) { return cola(t).replace(/ ·/g, '&nbsp;·'); }
   // o registro no conselho (OAB, CRM e RQE, CRO, CRP...), obrigatório na publicidade de quem tem conselho
   function registro(D) { return String(D.perfil.registro != null ? D.perfil.registro : (D.perfil.oab || '')).trim(); }
+  // rodapé enxuto: o nome e a inscrição já estão na abertura; aqui só o monograma DS (uma vez na página: com a marca do
+  // escritório na abertura, ele fecha a página; sem ela, ele vai para a abertura e o rodapé fica só com a nota)
   function rodape(D) {
-    var reg = registro(D), nota = D.rodape && D.rodape.nota;
-    // o nome grande ocupa a coluna; nome longo encolhe (o molde cabe 14 letras; a conta deixa folga para letra larga,
-    // e o main.js acerta o que ainda passar com a fonte real)
-    var n = String(D.perfil.nome || '').length, k = n > 14 ? ' style="--rod-k:' + (0.158 * 12.5 / n).toFixed(4) + '"' : '';
-    return '<footer class="rod">\n' +
-      '  <div class="rod-nome" aria-hidden="true"' + k + '><span>' + esc(D.perfil.nome) + '</span></div>\n' +
-      '  <p class="rod-adv" aria-hidden="true">' + cola(esc(D.perfil.profissao)) + '</p>\n' +
-      '  <div class="rod-linha">\n' +
-      '    <span>' + esc(D.perfil.nome) + (reg ? ' · ' + esc(reg) : '') + '</span>\n' +
-      (nota ? '    <span>' + esc(nota) + '</span>\n' : '') +
-      '  </div>\n' +
-      '  <div class="rod-fim"><span>© ' + esc(D.perfil.nome) + '</span></div>\n' +
+    var nota = D.rodape && D.rodape.nota;
+    return '<footer class="pe">\n' +
+      (comMarca(D) ? '  <i class="ds pe-ds" aria-hidden="true"></i>\n' : '') +
+      (nota ? '  <p class="pe-nota">' + esc(nota) + '</p>\n' : '') +
       '</footer>';
   }
 

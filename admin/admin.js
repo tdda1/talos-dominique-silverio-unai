@@ -346,7 +346,7 @@
       if (!b.fatos.itens) b.fatos.itens = [];
       return [notaOab(oabId),
         campo({ rotulo: 'Título do bloco', c: c + '.etiqueta', limite: L.etiqueta, oab: oabId }),
-        campo({ rotulo: 'Frase de título', c: c + '.titulo', limite: L.titulo, oab: oabId, dica: 'A palavra entre asteriscos sai em itálico. Ex.: Amo o que *faço.*' }),
+        campo({ rotulo: 'Frase de título', c: c + '.titulo', limite: L.titulo, oab: oabId, dica: 'Frase curta, sem itálico. Ex.: Amo o que faço.' }),
         campoImagem({ rotulo: 'Foto (recorte com fundo transparente)', c: c + '.foto', regra: 'sobreFoto' }),
         campo({ rotulo: 'Descrição da foto (para quem não enxerga a imagem)', c: c + '.foto.alt', tipo: 'area', limite: 160 }),
         campo({ rotulo: 'Abertura', c: c + '.abertura', tipo: 'area', limite: L.sobreAbertura, oab: oabId }),
@@ -370,14 +370,14 @@
       mais.addEventListener('click', function () { b.itens.push(''); mudou(); desenha('f-blocos-' + bi + '-itens-' + (b.itens.length - 1)); });
       return [notaOab(oabId),
         campo({ rotulo: 'Etiqueta', c: 'blocos.' + bi + '.etiqueta', limite: L.etiqueta, oab: oabId }),
-        campo({ rotulo: 'Título', c: 'blocos.' + bi + '.titulo', limite: L.titulo, dica: 'A palavra entre asteriscos sai em itálico: Onde eu *atuo.*', oab: oabId }),
+        campo({ rotulo: 'Título', c: 'blocos.' + bi + '.titulo', limite: L.titulo, dica: 'Frase curta, sem itálico. Ex.: Onde eu atuo.', oab: oabId }),
         el('p', { classe: 'grupo-tit', texto: 'Palavras (até ' + R.maximo.frentes + ')' }), ul, mais];
     },
     cursos: function (b, bi) {
       var oabId = 'oab-' + b.id;
       return [notaOab(oabId),
         campo({ rotulo: 'Etiqueta', c: 'blocos.' + bi + '.etiqueta', limite: L.etiqueta, oab: oabId }),
-        campo({ rotulo: 'Título', c: 'blocos.' + bi + '.titulo', limite: L.titulo, dica: 'A palavra entre asteriscos sai em itálico.', oab: oabId }),
+        campo({ rotulo: 'Título', c: 'blocos.' + bi + '.titulo', limite: L.titulo, dica: 'Frase curta, sem itálico.', oab: oabId }),
         el('p', { classe: 'grupo-tit', texto: 'O primeiro aparece em destaque' })
       ].concat(itensEd({
         b: b, bi: bi, max: R.maximo.cursos, textoMais: 'Acrescentar curso ou livro', campoFoco: 'nome',
@@ -401,7 +401,7 @@
       var oabId = 'oab-' + b.id;
       return [notaOab(oabId),
         campo({ rotulo: 'Etiqueta', c: 'blocos.' + bi + '.etiqueta', limite: L.etiqueta, oab: oabId }),
-        campo({ rotulo: 'Título', c: 'blocos.' + bi + '.titulo', limite: L.titulo, dica: 'A palavra entre asteriscos sai em itálico.', oab: oabId })
+        campo({ rotulo: 'Título', c: 'blocos.' + bi + '.titulo', limite: L.titulo, dica: 'Frase curta, sem itálico.', oab: oabId })
       ].concat(itensEd({
         b: b, bi: bi, max: R.maximo.videos, textoMais: 'Acrescentar vídeo', campoFoco: 'titulo',
         rotulo: function (it, i) { return 'Vídeo ' + (i + 1); },
@@ -440,7 +440,7 @@
       var oabId = 'oab-' + b.id;
       return [notaOab(oabId),
         campo({ rotulo: 'Etiqueta', c: 'blocos.' + bi + '.etiqueta', limite: L.etiqueta, oab: oabId }),
-        campo({ rotulo: 'Título', c: 'blocos.' + bi + '.titulo', limite: L.titulo, dica: 'A palavra entre asteriscos sai em itálico.', oab: oabId }),
+        campo({ rotulo: 'Título', c: 'blocos.' + bi + '.titulo', limite: L.titulo, dica: 'Frase curta, sem itálico.', oab: oabId }),
         campo({ rotulo: 'Mensagem de cada serviço', c: 'blocos.' + bi + '.mensagem', tipo: 'area', limite: L.mensagem, oab: oabId, dica: 'Vai escrita no WhatsApp. {servico} vira o nome do serviço tocado.' }),
         campo({ rotulo: 'Texto da ação', c: 'blocos.' + bi + '.acao', limite: L.botao, dica: 'Aparece em cada cartão. Ex.: Perguntar pelo WhatsApp' })
       ].concat(itensEd({
@@ -472,7 +472,7 @@
       mais.addEventListener('click', function () { b.itens.push({ rotulo: '', valor: '' }); mudou(); desenha('f-blocos-' + bi + '-itens-' + (b.itens.length - 1) + '-rotulo'); });
       return [notaOab(oabId),
         campo({ rotulo: 'Etiqueta', c: 'blocos.' + bi + '.etiqueta', limite: L.etiqueta, oab: oabId }),
-        campo({ rotulo: 'Título', c: 'blocos.' + bi + '.titulo', limite: L.titulo, dica: 'A palavra entre asteriscos sai em itálico.', oab: oabId }),
+        campo({ rotulo: 'Título', c: 'blocos.' + bi + '.titulo', limite: L.titulo, dica: 'Frase curta, sem itálico.', oab: oabId }),
         el('p', { classe: 'grupo-tit', texto: 'Dias e horários (até ' + R.maximo.agenda + ')' }), ul, mais,
         campo({ rotulo: 'Endereço (opcional)', c: 'blocos.' + bi + '.endereco', tipo: 'area', limite: L.agendaEndereco }),
         el('div', { classe: 'duas' }, [
@@ -485,7 +485,7 @@
       var oabId = 'oab-' + b.id;
       return [notaOab(oabId),
         campo({ rotulo: 'Etiqueta', c: 'blocos.' + bi + '.etiqueta', limite: L.etiqueta, oab: oabId }),
-        campo({ rotulo: 'Título', c: 'blocos.' + bi + '.titulo', limite: L.titulo, dica: 'A palavra entre asteriscos sai em itálico.', oab: oabId })
+        campo({ rotulo: 'Título', c: 'blocos.' + bi + '.titulo', limite: L.titulo, dica: 'Frase curta, sem itálico.', oab: oabId })
       ].concat(itensEd({
         b: b, bi: bi, max: R.maximo.redes, textoMais: 'Acrescentar rede', campoFoco: 'rede',
         rotulo: function (it, i) { return 'Rede ' + (i + 1); },
@@ -611,7 +611,7 @@
       corpo: [notaOab(oabB),
         campo({ rotulo: 'Texto do botão', c: 'principal.texto', limite: L.botao, oab: oabB }),
         campo({ rotulo: 'Número do WhatsApp', c: 'principal.numero', tipo: 'numero', limite: L.numero, dica: 'Só números, com 55 e o DDD. Ex.: 5511987654321' }),
-        campo({ rotulo: 'Mensagem pronta', c: 'principal.mensagem', tipo: 'area', limite: L.mensagem, oab: oabB, dica: 'Vai escrita quando a pessoa abre o WhatsApp. A chamada final usa o mesmo número e a mesma mensagem.' })]
+        campo({ rotulo: 'Mensagem pronta', c: 'principal.mensagem', tipo: 'area', limite: L.mensagem, oab: oabB, dica: 'Vai escrita quando a pessoa abre o WhatsApp. A chamada final usa o mesmo número, com a mensagem dela.' })]
     }));
 
     // blocos do meio: reordenáveis
@@ -653,8 +653,9 @@
       resumo: function () { return (estado.chamada.visivel === false ? 'Escondida · ' : '') + semAst(estado.chamada.titulo); },
       chave: chave('a chamada final', 'chamada.visivel'),
       corpo: [notaOab(oabC),
-        campo({ rotulo: 'Título', c: 'chamada.titulo', limite: L.chamadaTitulo, oab: oabC, dica: 'A palavra entre asteriscos sai em itálico: Fale *comigo.*' }),
-        campo({ rotulo: 'Texto do botão', c: 'chamada.botao', limite: L.chamadaBotao, oab: oabC, dica: 'Use um texto diferente do botão principal.' })]
+        campo({ rotulo: 'Título', c: 'chamada.titulo', limite: L.chamadaTitulo, oab: oabC, dica: 'O título do fecho da página. Ex.: Atendimento jurídico em Unaí.' }),
+        campo({ rotulo: 'Texto do botão', c: 'chamada.botao', limite: L.chamadaBotao, oab: oabC, dica: 'Use um texto diferente do botão principal.' }),
+        campo({ rotulo: 'Mensagem pronta', c: 'chamada.mensagem', tipo: 'area', limite: L.mensagem, oab: oabC, dica: 'Vai escrita quando a pessoa abre o WhatsApp pelo fecho. Use uma mensagem diferente da do botão principal.' })]
     }));
 
     editor.appendChild(el('div', { classe: 'editor-pe' }, [

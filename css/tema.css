@@ -109,3 +109,14 @@ html[data-dist="centrada"] .tit::before{margin-left:auto;margin-right:auto}
    do anel desce um pouco e o selo fica em 92% do aro para caber inteiro na tela de 390 */
 .anel{-webkit-mask-image:linear-gradient(0deg,transparent 4%,rgba(0,0,0,.4) 12%,#000 26%);mask-image:linear-gradient(0deg,transparent 4%,rgba(0,0,0,.4) 12%,#000 26%)}
 .anel::after{-webkit-mask-size:92%;mask-size:92%}
+
+/* Forma própria (trava de 23/12): o corte reto e seco do papel timbrado, sem curva; canto de 3 px só para não serrilhar */
+:root{--forma:3px;--forma-barra:3px;--forma-aba:3px;--forma-p:2px}
+
+/* Montagem própria por seção (trava de 23/12: nenhuma composição de título repetida entre seções).
+   Atuação: etiqueta acima e o título assentado num fio, como o cabeçalho do papel timbrado. Redes: sem etiqueta,
+   centrada e menor, entre dois fios. Fale comigo: como já era */
+#atuacao>h2{padding-bottom:14px;border-bottom:1px solid var(--apoio)}
+#redes>.etq{display:none}
+#redes>h2{text-align:center;font-size:32px;margin-top:0;padding:16px 0;border-top:1px solid var(--apoio);border-bottom:1px solid var(--apoio)}
+#redes>h2::before{margin-left:auto;margin-right:auto;margin-bottom:12px}
