@@ -1,180 +1,46 @@
-<!doctype html>
-<html lang="pt-BR" data-modo="escuro" data-cursor="anel" data-secoes="abertas">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Dominique Silvério | Advogada · Página de links</title>
-<meta name="description" content="Dominique Silvério, advogada em Unaí (MG): Direito Médico e da Saúde e Direito Público, atendimento pelo WhatsApp, escritório e redes.">
-<meta name="theme-color" content="#1F221D">
-<!-- PRÉVIA: fora dos buscadores -->
-<meta name="robots" content="noindex, nofollow">
-<meta property="og:type" content="profile">
-<meta property="og:locale" content="pt_BR">
-<meta property="og:site_name" content="Dominique Silvério">
-<meta property="og:title" content="Dominique Silvério | Advogada">
-<meta property="og:description" content="Direito Médico e da Saúde · Direito Público">
-<meta property="og:image" content="https://tdda1.github.io/talos-dominique-silverio-unai/assets/og.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Urbanist:wght@400;500;600&display=swap" rel="stylesheet">
-<!-- antes da primeira pintura:
-     (1) a versão escolhida, clara ou escura (a escura é a padrão); ?modo=claro ou ?modo=escuro mostra uma versão só
-         naquela visita, sem guardar a escolha no aparelho (para fotografar e revisar);
-     (2) carregamento + vinheta, uma vez por sessão: nas visitas seguintes a página abre direto.
-         Não tocam com ?sem-vinheta nem com endereço de seção (#). Com movimento reduzido, só um apagar de 0,5 s.
-         A subida do nome espera as fontes, no máximo 1,2 s.
-     Sem este script não há vinheta: a abertura aparece direto. -->
-<script>(function(d){try{var q=location.search.match(/[?&]modo=(claro|escuro)\b/),m=q?q[1]:localStorage.getItem("l06-modo");if(m==="escuro"||m==="claro")d.setAttribute("data-modo",m)}catch(e){}
-try{if(location.search.indexOf("sem-vinheta")>-1||location.hash.length>1)return;var v=null;try{v=sessionStorage.getItem("l06-vinheta")}catch(e){}if(v==="1")return;try{sessionStorage.setItem("l06-vinheta","1")}catch(e){}d.className+=" vin-on"+(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches?" vin-calma":"");var ok=function(){d.className+=" fontes"};try{Promise.race([document.fonts.load("500 40px 'Bodoni Moda'"),new Promise(function(r){setTimeout(r,1200)})]).then(ok,ok)}catch(e){ok()}}catch(e){}})(document.documentElement);</script>
-<link rel="preload" as="image" href="assets/retrato.webp" type="image/webp" fetchpriority="high">
-<link rel="stylesheet" href="css/base.css?v=d49580e7">
-<link rel="stylesheet" href="css/tema.css?v=c3e67413">
-<link rel="stylesheet" href="css/v40.css?v=5629b122">
-<link rel="stylesheet" href="css/v41.css?v=411">
-<!-- sem JavaScript tudo funciona, menos a troca de versão (o botão some); carregamento e vinheta não existem -->
-<noscript><style>.modo,.vin{display:none!important}</style></noscript>
-</head>
-<body>
-
-<!-- a seta (desenho escolhido pelo tema; no hover e no foco o traço cresce e a ponta avança) -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <symbol id="i-seta" viewBox="0 0 32 12" overflow="visible">
-    <path d="M2 6H25" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" vector-effect="non-scaling-stroke" style="transform-origin:2px 6px;transform:scaleX(var(--seta-s,1))"/>
-    <path d="M20.5 1.5 25 6l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="transform:translateX(var(--seta-x,0px))"/>
-  </symbol>
-</svg>
-
-<!-- CARREGAMENTO + VINHETA (uma vez por sessão): o nome sobe de dentro da máscara, o contador e a barra mostram o
-     progresso real; depois o anel de luz se desenha em volta do nome e a cortina sobe abrindo a página.
-     "Pular" ou qualquer toque, tecla ou rolagem leva direto à página. A abertura já está pintada atrás. -->
-<div class="vin" id="vin">
-  <svg class="vin-anel" viewBox="0 0 200 200" fill="none" aria-hidden="true"><circle class="vin-aro" cx="100" cy="100" r="96" pathLength="1" transform="rotate(-90 100 100)"/></svg>
-  <div class="vin-txt" aria-hidden="true">
-    <div class="vin-nome"><span>Dominique Silvério</span></div>
-    <div class="vin-sub"><span>Advogada</span></div>
-  </div>
-  <div class="vin-base" aria-hidden="true"><span class="vin-num" id="vin-num">0</span><i class="vin-barra"><b id="vin-barra"></b></i></div>
-  <button class="vin-pular" id="vin-pular" type="button">Pular</button>
-</div>
-
-<a class="pular" href="#links">Pular para o conteúdo</a>
-
-<!-- fios verticais: quase invisíveis, somem nas pontas e ocupam a tela inteira -->
-<div class="fios" aria-hidden="true"></div>
-
-<!-- TOPO: transparente e sem caixa; a etiqueta fixa de PRÉVIA numa ponta e o ícone de versão na outra -->
-<div class="topo" id="topo-bar">
-  <span class="previa">PRÉVIA</span>
-  <button class="ic modo" id="modo" type="button" aria-label="Mudar para a versão clara">
-    <svg class="i-lua" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4a7.6 7.6 0 1 0 10.2 10.2Z"/></svg>
-    <svg class="i-sol" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3 7 7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"/></svg>
-  </button>
-</div>
-
-<div class="col">
-<!-- O conteúdo da coluna é gerado a partir dos dados da página (não edite à mão entre os marcadores).
-     É a versão publicada: a página abre montada, sem depender de JavaScript. -->
-<!-- lk:inicio -->
-<header class="ab" id="topo" style="--fig-r:0.6964">
-  <div class="ab-cena">
-    <div class="conj">
-      <div class="anel-mov" id="anel" aria-hidden="true"><i class="anel"><svg class="anel-arco" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><circle class="anel-aro" cx="100" cy="100" r="69"/><path id="anel-curva" d="M100 160a60 60 0 0 1 0-120a60 60 0 0 1 0 120" fill="none"/><text class="anel-letras anel-longo"><textPath href="#anel-curva" startOffset="50%" text-anchor="middle">DOMINIQUE SILVÉRIO · ADVOCACIA</textPath></text><text class="anel-letras anel-curto"><textPath href="#anel-curva" startOffset="50%" text-anchor="middle">DOMINIQUE SILVÉRIO</textPath></text></svg></i></div>
-      <div class="disco"><div class="ab-par" id="par"><div class="ab-masc">
-        <img class="ab-fig" src="assets/retrato.webp" alt="Dominique Silvério de frente, olhando para a câmera, de blazer preto e colar dourado, sentada à mesa do escritório." width="780" height="1120" decoding="async" fetchpriority="high">
-      </div></div></div>
-    </div>
-  </div>
-  <div class="ab-txt">
-    <h1 class="ab-nome">Dominique Silvério</h1>
-    <p class="ab-oab">Advogada · OAB/MG 211.493</p>
-    <p class="ab-linha">Direito Médico e da Saúde · Direito Público</p>
-    <a class="bt ab-bt" href="https://wa.me/5538999318022?text=Ol%C3%A1%2C%20Dra.%20Dominique!%20Vim%20pela%20sua%20p%C3%A1gina%20e%20gostaria%20de%20falar%20sobre%20um%20atendimento%20jur%C3%ADdico." target="_blank" rel="noopener">Atendimento jurídico <svg class="seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
-    <div class="ab-ass">
-      <span class="ab-marca" role="img" aria-label="Fontanelli Advocacia &amp; Associados"><i class="ab-los"></i><i class="ab-pal"></i></span>
-      <span class="ab-cid">Unaí · MG</span>
-    </div>
-  </div>
-</header>
-
-<main id="links" tabindex="-1">
-<div class="trilho">
-
-<section class="sec tom-b" id="atuacao" aria-labelledby="t-atuacao">
-  <span class="etq rv">Atuação</span>
-  <h2 class="rv tit" id="t-atuacao"><span class="pal"><span style="--i:0">Onde</span></span> <span class="pal"><span style="--i:1">eu</span></span> <span class="pal"><span style="--i:2">atuo.</span></span></h2>
-  <ul class="areas">
-    <li class="area rv" style="--i:0">Direito Médico e da Saúde</li>
-    <li class="area rv" style="--i:1">Direito Público</li>
-  </ul>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#a3a897"><meta name="color-scheme" content="only light">
+<title>Dominique Silvério, advogada em Unaí</title><meta name="description" content="Atendimento, escritório e redes da advogada Dominique Silvério, OAB/MG 211.493. Direito Médico e da Saúde e Direito Público. Unaí, MG.">
+<meta property="og:type" content="profile"><meta property="og:locale" content="pt_BR"><meta property="og:url" content="https://tdda1.github.io/talos-dominique-silverio-unai/"><meta property="og:title" content="Dominique Silvério, advogada"><meta property="og:description" content="Direito Médico e da Saúde e Direito Público. OAB/MG 211.493. Unaí, MG."><meta property="og:image" content="https://tdda1.github.io/talos-dominique-silverio-unai/img/link.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Dominique Silvério de frente, de blazer preto, sentada à mesa"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="preload" href="f/newsreader.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="f/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.className='js chega'</script>
+<link rel="stylesheet" href="pagina.css?v=3"></head><body>
+<main>
+<section class="abre" id="inicio">
+ <svg class="marca" viewBox="0 0 500 1000" aria-hidden="true"><path d="M202 1000Q141 1000 102 989Q62 978 42 962Q23 945 23 929Q23 917 30 909Q37 901 50 901Q57 901 66 914Q75 927 91 944Q107 961 135 974Q162 987 206 987Q293 987 347 946Q402 904 402 830Q402 785 380 757Q358 728 322 709Q287 690 244 675Q201 661 158 645Q115 629 79 608Q44 586 22 552Q0 518 0 466Q0 409 37 365Q73 320 154 296L166 303Q101 320 68 361Q35 402 35 453Q35 498 56 527Q78 556 114 574Q149 593 192 607Q235 621 278 635Q320 650 356 672Q391 693 413 727Q435 761 435 813Q435 867 405 909Q375 951 322 976Q270 1000 202 1000ZM467 510Q467 464 445 435Q424 406 388 388Q353 369 311 356Q268 343 225 329Q183 315 147 296Q112 276 91 246Q69 215 69 166Q69 116 95 79Q121 41 168 21Q216 0 279 0Q341 0 380 15Q419 30 438 49Q457 69 457 83Q457 95 450 103Q442 111 430 111Q423 111 414 96Q405 81 388 61Q372 42 344 27Q315 12 269 12Q191 12 147 50Q103 88 103 146Q103 188 125 214Q146 240 182 258Q217 275 259 288Q302 302 344 316Q386 331 421 353Q457 374 478 407Q500 441 500 492Q500 552 456 604Q412 655 334 670L323 661Q391 650 429 606Q467 562 467 510Z"/></svg>
+ <picture><source media="(max-width:860px),(max-aspect-ratio:1/1)" srcset="img/abre-cel.webp" width="1000" height="1550"><img src="img/abre-pc.webp" width="1440" height="1550" alt="Dominique Silvério de frente, de blazer preto, sentada à mesa do escritório" fetchpriority="high"></picture>
+ <h1><span>Dominique</span> <span>Silvério</span></h1>
+ <p><span>Advogada, OAB/MG&nbsp;211.493</span> <span>Unaí, MG</span></p>
 </section>
 
-<section class="sec lado-d" id="escritorio" aria-labelledby="t-escritorio">
-  <h2 class="etq rv" id="t-escritorio">Escritório</h2>
-  <div class="casa painel rv">
-    <span class="casa-foto"><img src="assets/escritorio.webp" alt="O painel de madeira ripada da recepção do escritório, com o logo dourado da Fontanelli Advocacia." width="1100" height="1100" loading="lazy" decoding="async"></span>
-    <p class="casa-nome">Fontanelli Advocacia <small>Unaí · MG</small></p>
-    <p class="casa-txt">R. Pref. João Costa, 145, salas 1 e 2 · Centro, Unaí (MG)</p>
-    <a class="bt casa-bt" href="https://www.google.com/maps/place/?q=place_id:ChIJUSqbAO2pV5MRVK48RTso0fw" target="_blank" rel="noopener">Como chegar <svg class="seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
-  </div>
+<section class="links" id="links">
+ <h2>Onde me encontrar</h2>
+ <ul>
+<li><a href="https://wa.me/5538999318022?text=Ol%C3%A1%2C%20Dra.%20Dominique%21%20Vim%20pela%20sua%20p%C3%A1gina%20e%20gostaria%20de%20falar%20sobre%20um%20atendimento%20jur%C3%ADdico."><span class="t"><i>Art. 1º</i><b>Atendimento jurídico</b><span>Pelo WhatsApp</span></span><span class="cena"><img data-src="img/art1.webp" loading="lazy" decoding="async" width="580" height="560" alt=""></span></a></li>
+<li><a href="mailto:dominiquesilverioadv@gmail.com"><span class="t"><i>Art. 2º</i><b>E-mail</b><span>dominiquesilverioadv<wbr>@gmail.com</span></span><span class="cena"><img data-src="img/art2.webp" loading="lazy" decoding="async" width="672" height="560" alt=""></span></a></li>
+<li><a href="https://www.google.com/maps/place/?q=place_id:ChIJUSqbAO2pV5MRVK48RTso0fw"><span class="t"><i>Art. 3º</i><b>Fontanelli Advocacia</b><span>Como chegar</span></span><span class="cena"><img data-src="img/art3.webp" loading="lazy" decoding="async" width="720" height="634" alt=""></span></a></li>
+<li><a href="https://www.instagram.com/dominiquesilverio/"><span class="t"><i>Art. 4º</i><b>Instagram</b><span>@dominiquesilverio</span></span><span class="cena"><img data-src="img/art4.webp" loading="lazy" decoding="async" width="660" height="560" alt=""></span></a></li>
+<li><a href="https://www.linkedin.com/in/dominiquesilverio/"><span class="t"><i>Art. 5º</i><b>LinkedIn</b><span>in/dominiquesilverio</span></span><span class="cena"><img data-src="img/art5.webp" loading="lazy" decoding="async" width="720" height="640" alt=""></span></a></li>
+<li class="video"><a href="https://www.instagram.com/reel/Db_G8aRRRqZ/"><span class="t"><i>Art. 6º</i><b>“Minha advogada”</b><span>Vídeo de 13 segundos</span></span><span class="cena"><img data-src="img/art6.webp" loading="lazy" decoding="async" width="720" height="650" alt=""></span></a></li>
+ </ul>
 </section>
 
-<section class="sec tom-b" id="redes" aria-labelledby="t-redes">
-  <span class="etq rv">Redes</span>
-  <h2 class="rv tit" id="t-redes"><span class="pal"><span style="--i:0">Acompanhe</span></span> <span class="pal"><span style="--i:1">o</span></span> <span class="pal"><span style="--i:2">trabalho.</span></span></h2>
-  <ul class="redes">
-    <li class="rv">
-      <a class="rede" href="https://www.instagram.com/dominiquesilverio/" target="_blank" rel="noopener">
-        <span class="rede-v">@dominiquesilverio</span>
-        <span class="rede-n">Instagram</span>
-        <svg class="seta rede-seta" aria-hidden="true"><use href="#i-seta"/></svg>
-      </a>
-    </li>
-    <li class="rv">
-      <a class="rede" href="https://www.linkedin.com/in/dominiquesilverio/" target="_blank" rel="noopener">
-        <span class="rede-v">in/dominiquesilverio</span>
-        <span class="rede-n">LinkedIn</span>
-        <svg class="seta rede-seta" aria-hidden="true"><use href="#i-seta"/></svg>
-      </a>
-    </li>
-  </ul>
+<section class="area">
+ <h2>Direito Médico e da Saúde</h2>
+ <h2>Direito Público</h2>
+ <p>Pós-graduada nas duas áreas.</p>
+ <span class="luz" aria-hidden="true"></span>
 </section>
 
-<nav class="idx" id="idx" aria-label="Partes da página">
-  <div class="idx-trilho">
-    <i class="idx-pil" aria-hidden="true"></i>
-    <a href="#topo" data-sec="topo"><i></i><span>Início</span></a>
-    <a href="#links" data-sec="links"><i></i><span>Links</span></a>
-    <a href="#escritorio" data-sec="escritorio"><i></i><span>Escritório</span></a>
-    <a href="#redes" data-sec="redes"><i></i><span>Redes</span></a>
-  </div>
-</nav>
-
-</div>
-
-<section class="fecho" id="falar" aria-labelledby="t-falar">
-  <h2 class="fecho-tit rv" id="t-falar">Atendimento jurídico em Unaí.</h2>
-  <p class="fecho-txt rv">Direito Médico e da Saúde e Direito Público, no escritório ou pelo WhatsApp.</p>
-  <div class="fecho-acoes rv">
-    <a class="bt fecho-bt" href="https://wa.me/5538999318022?text=Ol%C3%A1%2C%20Dra.%20Dominique!%20Vi%20a%20sua%20p%C3%A1gina%20at%C3%A9%20o%20fim%20e%20quero%20conversar%20sobre%20o%20meu%20caso." target="_blank" rel="noopener">WhatsApp <svg class="seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
-  </div>
+<section class="voz">
+ <blockquote class="le">“Eu até amo meu nome, mas quando me chamam de… minha advogada”</blockquote>
 </section>
 
+<section class="fim">
+ <div><h2>Vamos conversar</h2><p>No escritório ou pelo WhatsApp.</p><a href="https://wa.me/5538999318022?text=Ol%C3%A1%2C%20Dra.%20Dominique%21%20Vim%20pela%20sua%20p%C3%A1gina%20e%20gostaria%20de%20conversar%20com%20voc%C3%AA.">Falar com a Dra. Dominique</a><address>R. Pref. João Costa, 145, salas 1 e 2<br>Centro, Unaí, MG</address></div>
+ <div class="selo"><img class="anel" data-src="img/anel.svg" loading="lazy" decoding="async" width="600" height="600" alt=""><img data-src="img/ds.svg" loading="lazy" decoding="async" width="300" height="418" alt="Marca DS de Dominique Silvério"></div>
+</section>
 </main>
-
-<footer class="pe">
-  <i class="ds pe-ds" aria-hidden="true"></i>
-  <p class="pe-nota">Página de apresentação. Só vira oficial com a aprovação da Dra. Dominique.</p>
-</footer>
-
-<!-- lk:fim -->
-</div>
-
-<script src="js/dados.js?v=411" defer></script>
-<script src="js/monta.js?v=411" defer></script>
-<script src="js/main.js?v=3d047e17" defer></script>
-</body>
-</html>
+<footer><span>Dominique Silvério, advogada</span><span>OAB/MG 211.493</span><span>Fotos e frase: Dominique Silvério</span></footer>
+<script src="pagina.js?v=3"></script></body></html>
